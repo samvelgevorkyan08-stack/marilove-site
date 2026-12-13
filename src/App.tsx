@@ -92,7 +92,6 @@ function Booking({ services }: { services: Service[] }) {
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
   const [confirmed, setConfirmed] = useState<{ code: string; start: string } | null>(null)
-  const selected = services.find(s => s.id === serviceId)
   useEffect(() => {
     const queryService = new URLSearchParams(window.location.search).get('service')
     if (queryService && services.some(s => s.id === queryService)) setServiceId(queryService)
